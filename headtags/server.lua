@@ -1,5 +1,7 @@
 local json = require("json")
 
+local playerTags = {} -- Add a table to store the tags for each player
+
 local function GetDiscordRoles(discordId, cb)
     local url = ("https://discord.com/api/guilds/%s/members/%s"):format(Config.GuildID, discordId)
 
@@ -48,7 +50,11 @@ end)
 RegisterNetEvent("headtags:setTag", function(tag)
     local src = source
     print(("^2[HeadTags]^0 %s chose tag: %s"):format(GetPlayerName(src), tag))
-    TriggerClientEvent("headtags:updateTag", src, tag)
+
+    playerTags[src] = tag
+    
+    -- This event should now be triggered for all players, not just the one who set the tag.
+    TriggerClientEvent("headtags:updateTag", -1, src, tag)
 end)
 
 RegisterCommand("refreshperms", function(src, args, raw)
